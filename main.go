@@ -11,7 +11,7 @@ import (
 	sdkruntime "github.com/Silo-Server/silo-plugin-sdk/pkg/pluginsdk/runtime"
 )
 
-const pluginVersion = "0.1.0"
+const pluginVersion = "0.1.1"
 
 //go:embed manifest.json
 var manifestJSON []byte
