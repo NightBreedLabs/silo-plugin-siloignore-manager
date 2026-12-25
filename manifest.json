@@ -1,0 +1,53 @@
+{
+  "plugin_id": "community.siloignore-manager",
+  "version": "0.1.0",
+  "checksum": "__CHECKSUM__",
+  "silo_api_version": "v1",
+  "category": "Library/Maintenance",
+  "presentation": {
+    "display_name": "SiloIgnore Manager",
+    "summary": "Keeps .siloignore files updated for unsupported folders (like backdrops, extrathumbs, and theme-videos) on shared Emby, Jellyfin, and Plex libraries.",
+    "description_markdown": "Automatically maintains a managed block inside each library root's `.siloignore` file so Silo skips unsupported folders (such as `backdrops`, `Backdrops`, `extrathumbs`, `extrafanart`, `theme-videos`, and `trickplay`) without hiding them from Emby, Jellyfin, or Plex.",
+    "setup_markdown": "1. Ensure Silo has write access to the configured media roots (note: `:ro` mounts cannot be written by plugins).\n2. Configure `library_roots` with one or more absolute container paths (comma- or newline-separated).\n3. Run the task once with `dry_run: true` and inspect server logs.\n4. Set `dry_run: false` when satisfied.",
+    "homepage_url": "https://github.com/NightBreedLabs/silo-plugin-siloignore-manager",
+    "source_url": "https://github.com/NightBreedLabs/silo-plugin-siloignore-manager",
+    "support_url": "https://github.com/NightBreedLabs/silo-plugin-siloignore-manager/issues",
+    "changelog_url": "https://github.com/NightBreedLabs/silo-plugin-siloignore-manager/blob/main/CHANGELOG.md",
+    "publisher_name": "NightBreedLabs",
+    "publisher_url": "https://github.com/NightBreedLabs",
+    "license_spdx": "MIT"
+  },
+  "global_config_schema": [
+    {
+      "key": "settings",
+      "title": "SiloIgnore Manager Settings",
+      "description": "Configure which library roots to scan, which unsupported folder names to ignore, scan depth, case variants, and dry-run mode.",
+      "required": false,
+      "json_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"library_roots\":{\"type\":\"string\",\"title\":\"Library root paths\",\"description\":\"Comma- or newline-separated absolute paths inside the Silo container (requires write access).\",\"default\":\"\"},\"ignore_folder_names\":{\"type\":\"string\",\"title\":\"Folder names to ignore\",\"description\":\"Comma-separated folder names matched case-insensitively.\",\"default\":\"backdrops,extrathumbs,extrafanart,theme-videos,trickplay\"},\"max_depth\":{\"type\":\"integer\",\"title\":\"Maximum scan depth\",\"description\":\"How many directory levels below each root to scan (1-6).\",\"minimum\":1,\"maximum\":6,\"default\":3},\"include_case_variants\":{\"type\":\"boolean\",\"title\":\"Include lowercase and TitleCase variants\",\"description\":\"Emit both lowercase and TitleCase patterns (e.g. backdrops and Backdrops) for case-sensitive filesystems.\",\"default\":true},\"dry_run\":{\"type\":\"boolean\",\"title\":\"Dry run\",\"description\":\"Log planned changes without writing .siloignore files.\",\"default\":true}}}"
+    }
+  ],
+  "capabilities": [
+    {
+      "type": "scheduled_task.v1",
+      "id": "sync_siloignore",
+      "display_name": "Sync .siloignore files",
+      "description": "Scans configured library roots for unsupported folders and updates the managed block in each root's .siloignore file.",
+      "scheduled_task": {
+        "default_trigger": {
+          "type": "daily",
+          "time_of_day": "04:15"
+        }
+      }
+    },
+    {
+      "type": "event_consumer.v1",
+      "id": "on_library_change",
+      "display_name": "Update .siloignore on library changes",
+      "description": "Updates managed .siloignore files after a library scan completes or a library changes.",
+      "subscriptions": [
+        "catalog.library.changed",
+        "scan.completed"
+      ]
+    }
+  ]
+}
