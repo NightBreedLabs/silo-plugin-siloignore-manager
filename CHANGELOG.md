@@ -15,4 +15,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Managed block merging (`# BEGIN siloignore-manager` / `# END siloignore-manager`) to preserve user-defined rules.
 - Atomic file writes, idempotency checks, symlink skipping, and safe `dry_run: true` default.
 - Full `presentation` metadata and JSON Schema `global_config_schema` aligned with `silo-plugin-sdk`.
-- Unit tests, `Makefile`, CI/release GitHub Actions workflows, and documentation.
+- Unit tests, `Makefile`, CI workflow, and Silo's shared Sigstore-signed `plugin-release.yml` release workflow targeting `Silo-Community/silo-plugins`.
+- `.github/CODEOWNERS`, `CONTRIBUTING.md`, `LICENSE` (MIT), and [docs/DEPLOYMENT_AND_TESTING.md](docs/DEPLOYMENT_AND_TESTING.md) with anonymized production library metrics (4,134 title/series folders across 8 roots).
